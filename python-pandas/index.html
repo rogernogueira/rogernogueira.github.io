@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vídeos e apostilas do curso de Python e Pandas para exploração de dados.">
+  <title>Python e Pandas — Exploração de dados</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap');
+    :root {
+      --azul-marinho:#07164D; --azul:#005EA8; --ciano:#18A9D5; --turquesa:#19B7C8;
+      --cinza-claro:#F4F6F8; --grafite:#222; --cinza-medio:#525A66; --borda:#E2E8F0;
+      --azul-suave:#EEF3F8; --ciano-suave:#E7F6FA; --ciano-texto:#0E6C8A;
+      --fonte-titulo:"Montserrat","Roboto",Arial,Helvetica,sans-serif;
+      --fonte-corpo:"Roboto",Arial,Helvetica,sans-serif;
+      --sombra:0 1px 2px rgba(7,22,77,.05),0 8px 24px rgba(7,22,77,.07);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--cinza-claro); color:var(--grafite); font-family:var(--fonte-corpo); line-height:1.58; }
+    a { color:var(--azul); }
+    a:focus-visible { outline:3px solid #0B69C7; outline-offset:3px; }
+    .topo { background:var(--azul-marinho); color:#fff; border-bottom:5px solid var(--turquesa); }
+    .topo-inner, main, footer { width:min(64rem,100%); margin:0 auto; padding-left:1rem; padding-right:1rem; }
+    .topo-inner { padding-top:3.2rem; padding-bottom:2.6rem; }
+    .eyebrow { margin:0; font:800 .72rem var(--fonte-titulo); letter-spacing:.09em; text-transform:uppercase; color:var(--turquesa); }
+    h1 { margin:.45rem 0 1rem; font:800 clamp(2.1rem,5vw,3.4rem)/1.08 var(--fonte-titulo); }
+    .intro { max-width:46rem; margin:0; font-size:1.08rem; color:#E7F6FA; }
+    .resumo { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.6rem; }
+    .resumo span { padding:.45rem .75rem; border:1px solid rgba(255,255,255,.35); border-radius:999px; background:rgba(255,255,255,.08); font-weight:700; }
+    nav { display:flex; flex-wrap:wrap; gap:.7rem; margin:1.4rem 0 0; }
+    nav a { padding:.55rem .85rem; border-radius:999px; background:#fff; color:var(--azul-marinho); font-weight:700; text-decoration:none; }
+    main { padding-top:2.2rem; padding-bottom:1rem; }
+    section { margin:0 0 2.6rem; scroll-margin-top:1rem; }
+    .secao-cabecalho { margin-bottom:1rem; }
+    .secao-cabecalho .eyebrow { color:var(--azul); }
+    h2 { margin:.3rem 0 .45rem; color:var(--azul-marinho); font:800 clamp(1.45rem,3vw,2rem)/1.2 var(--fonte-titulo); }
+    .secao-cabecalho p { max-width:46rem; margin:0; color:var(--cinza-medio); }
+    .lista { display:grid; gap:.8rem; }
+    .aula { display:grid; grid-template-columns:3.2rem 1fr auto; align-items:center; gap:1rem; padding:1rem 1.1rem; border:1px solid var(--borda); border-left:4px solid var(--azul); border-radius:12px; background:#fff; box-shadow:0 1px 2px rgba(7,22,77,.04); }
+    .numero { display:grid; place-items:center; width:3rem; height:3rem; border-radius:50%; background:var(--azul-suave); color:var(--azul-marinho); font:800 1rem var(--fonte-titulo); }
+    .aula h3, .aula strong { margin:0; color:var(--azul-marinho); font:700 1.02rem/1.35 var(--fonte-titulo); }
+    .aula p { margin:.2rem 0 0; color:var(--cinza-medio); font-size:.92rem; }
+    .acoes { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.55rem; }
+    .botao { padding:.55rem .8rem; border:1px solid var(--azul); border-radius:999px; color:var(--azul); font-weight:700; text-decoration:none; white-space:nowrap; }
+    .botao.principal { background:var(--azul); color:#fff; }
+    .botao:hover { border-color:var(--ciano-texto); color:var(--ciano-texto); }
+    .botao.principal:hover { background:var(--azul-marinho); color:#fff; }
+    .aula-link { color:inherit; text-decoration:none; }
+    .aula-link:hover { border-color:var(--ciano); box-shadow:var(--sombra); }
+    .assistir { color:var(--azul); font-weight:700; white-space:nowrap; }
+    footer { padding-top:0; padding-bottom:2.6rem; color:var(--cinza-medio); font-size:.92rem; }
+    @media (max-width:720px) {
+      .aula { grid-template-columns:2.7rem 1fr; }
+      .numero { width:2.55rem; height:2.55rem; }
+      .acoes { grid-column:2; justify-content:flex-start; }
+      .assistir { grid-column:2; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-inner">
+      <p class="eyebrow">Curso · Exploração de dados</p>
+      <h1>Python e Pandas</h1>
+      <p class="intro">Vídeos e apostilas reunidos em um só lugar: primeiro, a introdução à biblioteca Pandas; depois, as aulas extras de introdução a Python.</p>
+      <div class="resumo" aria-label="Resumo do curso">
+        <span>10 aulas de Pandas</span>
+        <span>10 apostilas em PDF</span>
+        <span>16 aulas extras de Python</span>
+      </div>
+      <nav aria-label="Seções do curso">
+        <a href="#pandas">Introdução à Biblioteca Pandas</a>
+        <a href="#python">Extra — Introdução a Python</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="pandas" aria-labelledby="titulo-pandas">
+      <div class="secao-cabecalho">
+        <p class="eyebrow">Parte 1</p>
+        <h2 id="titulo-pandas">Introdução à Biblioteca Pandas</h2>
+        <p>Para cada aula, assista ao vídeo e abra a apostila correspondente em PDF.</p>
+      </div>
+      <div class="lista">
+        <article class="aula">
+          <span class="numero" aria-hidden="true">01</span>
+          <div class="aula-texto">
+            <h3>Aula 01 - Introdução</h3>
+            <p>AULA 1 - Introdução.pdf</p>
+          </div>
+          <div class="acoes">
+            <a class="botao principal" href="https://www.youtube.com/watch?v=KlQNnQzu8kI" target="_blank" rel="noopener noreferrer">Assistir ao vídeo</a>
+            <a class="botao" href="https://drive.google.com/file/d/1N_fg8dX8G_m6aRQCxODZkFfK_fsyLDq8/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
+          </div>
+        </article>
+        <article class="aula">
+          <span class="numero" aria-hidden="true">02</span>
+          <div class="aula-texto">
+            <h3>Aula 02 - Series</h3>
+            <p>AULA 2 - Series.pdf</p>
+          </div>
+          <div class="acoes">
+            <a class="botao principal" href="https://www.youtube.com/watch?v=zFH0o6EoEjQ" target="_blank" rel="noopener noreferrer">Assistir ao vídeo</a>
+            <a class="botao" href="https://drive.google.com/file/d/162QRCQK0ruqJ_6iADElmvet3XOcPm7Xr/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
+          </div>
+        </article>
+        <article class="aula">
+          <span class="numero" aria-hidden="true">03</span>
+          <div class="aula-texto">
+            <h3>Aula 03 - DataFrame</h3>
+            <p>AULA 3 - DataFrame.pdf</p>
+          </div>
+          <div class="acoes">
+            <a class="botao principal" href="https://www.youtube.com/watch?v=_p5jeHAi1hw" target="_blank" rel="noopener noreferrer">Assistir ao vídeo</a>
+            <a class="botao" href="https://drive.google.com/file/d/1eLKj9PeQSWEdUk7nVkaP_xb0zwiOxl-d/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
+          </div>
+        </article>
+        <article class="aula">
+          <span class="numero" aria-hidden="true">04</span>
+          <div class="aula-texto">
+            <h3>Aula 04 - Importando e exportando dados</h3>
+            <p>AULA 4 - Importação de dados.pdf</p>
+          </div>
+          <div class="acoes">
+            <a class="botao principal" href="https://www.youtube.com/watch?v=pyuQCeYRWNY" target="_blank" rel="noopener noreferrer">Assistir ao vídeo</a>
+            <a class="botao" href="https://drive.google.com/file/d/1TyrTtjP0TijO5uICqkNQAuOTdowbLxDg/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
+          </div>
+        </article>
+        <article class="aula">
+          <span class="numero" aria-hidden="true">05</span>
+          <div class="aula-texto">
+            <h3>Aula 05 - Operações Básicas</h3>
+            <p>AULA 5 - Operações básicas.pdf</p>
+          </div>
+          <div class="acoes">
+            <a class="botao principal" href="https://www.youtube.com/watch?v=WzlG-pE9Zb4" target="_blank" rel="noopener noreferrer">Assistir ao vídeo</a>
+            <a class="botao" href="https://drive.google.com/file/d/100to7oUIoUQ3X4CokHWdhrMizBQod5ci/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
+          </div>
+        </article>
+        <article class="aula">
+          <span class="numero" aria-hidden="true">06</span>
+          <div class="aula-texto">
+            <h3>Aula 06 - Tratamento de valores</h3>
+            <p>AULA 6 - Tratamento de valores.pdf</p>
+          </div>
+          <div class="acoes">
+            <a class="botao principal" href="https://www.youtube.com/watch?v=m7LUt8MBW0w" target="_blank" rel="noopener noreferrer">Assistir ao vídeo</a>
+            <a class="botao" href="https://drive.google.com/file/d/1GXk6nU-2ImJr7YKN_LzfhnLI-z1-ws2m/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
+          </div>
+        </article>
+        <article class="aula">
+          <span class="numero" aria-hidden="true">07</span>
+          <div class="aula-texto">
+            <h3>Aula 07 - Operações estatísticas</h3>
+            <p>AULA 7 - Operações estatísticas.pdf</p>
+          </div>
+          <div class="acoes">
+            <a class="botao principal" href="https://www.youtube.com/watch?v=9MNpKct_5QQ" target="_blank" rel="noopener noreferrer">Assistir ao vídeo</a>
+            <a class="botao" href="https://drive.google.com/file/d/1njmgsOEO4bXnAFDx4OZUA02VazpP2bAY/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
+          </div>
+        </article>
+        <article class="aula">
+          <span class="numero" aria-hidden="true">08</span>
+          <div class="aula-texto">
+            <h3>Aula 08 - Agrupamento (Group by)</h3>
+            <p>AULA 8 - Agrupamento - Groupby.pdf</p>
+          </div>
+          <div class="acoes">
+            <a class="botao principal" href="https://www.youtube.com/watch?v=M0ToSE5SOcA" target="_blank" rel="noopener noreferrer">Assistir ao vídeo</a>
+            <a class="botao" href="https://drive.google.com/file/d/1hUplAqelwDE0UUpEzlll-oxo-1TfLCpN/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
+          </div>
+        </article>
+        <article class="aula">
+          <span class="numero" aria-hidden="true">09</span>
+          <div class="aula-texto">
+            <h3>Aula 09 - Combinação de DataFrames</h3>
+            <p>AULA 9 - Combinação de DataFrames.pdf</p>
+          </div>
+          <div class="acoes">
+            <a class="botao principal" href="https://www.youtube.com/watch?v=IW_PTE2teQ4" target="_blank" rel="noopener noreferrer">Assistir ao vídeo</a>
+            <a class="botao" href="https://drive.google.com/file/d/19h6Elv2h7BjdlIglZ1C7rRsJLAsVtLoo/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
+          </div>
+        </article>
+        <article class="aula">
+          <span class="numero" aria-hidden="true">10</span>
+          <div class="aula-texto">
+            <h3>Aula 10 - Visualização de dados</h3>
+            <p>AULA 10 - Visualização de Dados.pdf</p>
+          </div>
+          <div class="acoes">
+            <a class="botao principal" href="https://www.youtube.com/watch?v=NImlGlEb7Cc" target="_blank" rel="noopener noreferrer">Assistir ao vídeo</a>
+            <a class="botao" href="https://drive.google.com/file/d/1CRFDXVQmbj2sqOSdp6NzUZsQkjSbv-PC/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="python" aria-labelledby="titulo-python">
+      <div class="secao-cabecalho">
+        <p class="eyebrow">Parte 2 · Extra</p>
+        <h2 id="titulo-python">Introdução a Python</h2>
+        <p>Uma sequência complementar para revisar os fundamentos da linguagem, da instalação ao CRUD com banco de dados.</p>
+      </div>
+      <div class="lista">
+        <a class="aula aula-link" href="https://www.youtube.com/watch?v=ZJjDq2Cv18o" target="_blank" rel="noopener noreferrer">
+          <span class="numero" aria-hidden="true">01</span>
+          <span class="aula-texto"><strong>Aula 01 - Apresentação e instalação do interpretador Python</strong></span>
+          <span class="assistir">Assistir</span>
+        </a>
+        <a class="aula aula-link" href="https://www.youtube.com/watch?v=GezVv_f3UbM" target="_blank" rel="noopener noreferrer">
+          <span class="numero" aria-hidden="true">02</span>
+          <span class="aula-texto"><strong>Aula 02 - Configurando ambiente virtual e IDE</strong></span>
+          <span class="assistir">Assistir</span>
+        </a>
+        <a class="aula aula-link" href="https://www.youtube.com/watch?v=ukILDPobypU" target="_blank" rel="noopener noreferrer">
+          <span class="numero" aria-hidden="true">03</span>
+          <span class="aula-texto"><strong>Aula 03 - Variáveis e Operadores</strong></span>
+          <span class="assistir">Assistir</span>
+        </a>
+        <a class="aula aula-link" href="https://www.youtube.com/watch?v=86801zIX01w" target="_blank" rel="noopener noreferrer">
+          <span class="numero" aria-hidden="true">04</span>
+          <span class="aula-texto"><strong>Aula 04 - Lendo valores do teclado</strong></span>
+          <span class="assistir">Assistir</span>
+        </a>
+        <a class="aula aula-link" href="https://www.youtube.com/watch?v=PDmwqQGmGxo" target="_blank" rel="noopener noreferrer">
+          <span class="numero" aria-hidden="true">05</span>
+          <span class="aula-texto"><strong>Aula 05 - Estruturas de Controle</strong></span>
+          <span class="assistir">Assistir</span>
+        </a>
+        <a class="aula aula-link" href="https://www.youtube.com/watch?v=qFYXIypsXBs" target="_blank" rel="noopener noreferrer">
+          <span class="numero" aria-hidden="true">06</span>
+          <span class="aula-texto"><strong>Aula 06 - Exercícios - Estruturas de Controle Condicionais</strong></span>
+          <span class="assistir">Assistir</span>
+        </a>
+        <a class="aula aula-link" href="https://www.youtube.com/watch?v=q6gxIuGOWx8" target="_blank" rel="noopener noreferrer">
+          <span class="numero" aria-hidden="true">07</span>
+          <span class="aula-texto"><strong>Aula 07 - Exercícios - Estruturas de Controle Loops</strong></span>
+          <span class="assistir">Assistir</span>
+        </a>
+        <a class="aula aula-link" href="https://www.youtube.com/watch?v=HRoBd0eBteQ" target="_blank" rel="noopener noreferrer">
+          <span class="numero" aria-hidden="true">08</span>
+          <span class="aula-texto"><strong>Aula 08 - Listas</strong></span>
+          <span class="assistir">Assistir</span>
+        </a>
+        <a class="aula aula-link" href="https://www.youtube.com/watch?v=fVAoyNjE7ho" target="_blank" rel="noopener noreferrer">
+          <span class="numero" aria-hidden="true">09</span>
+          <span class="aula-texto"><strong>Aula 09 - Strings</strong></span>
+          <span class="assistir">Assistir</span>
+        </a>
+        <a class="aula aula-link" href="https://www.youtube.com/watch?v=14xMZFE-_yc" target="_blank" rel="noopener noreferrer">
+          <span class="numero" aria-hidden="true">10</span>
+          <span class="aula-texto"><strong>Aula 10 - Tuplas, Dicionários e Sets</strong></span>
+          <span class="assistir">Assistir</span>
+        </a>
+        <a class="aula aula-link" href="https://www.youtube.com/watch?v=wRGXj4srr0c" target="_blank" rel="noopener noreferrer">
+          <span class="numero" aria-hidden="true">11</span>
+          <span class="aula-texto"><strong>Aula 11 - Funções, parâmetros e argumentos</strong></span>
+          <span class="assistir">Assistir</span>
+        </a>
+        <a class="aula aula-link" href="https://www.youtube.com/watch?v=fDY3ewM5Zzs" target="_blank" rel="noopener noreferrer">
+          <span class="numero" aria-hidden="true">12</span>
+          <span class="aula-texto"><strong>Aula 12 - Orientação a Objetos</strong></span>
+          <span class="assistir">Assistir</span>
+        </a>
+        <a class="aula aula-link" href="https://www.youtube.com/watch?v=cLC9gK-I974" target="_blank" rel="noopener noreferrer">
+          <span class="numero" aria-hidden="true">13</span>
+          <span class="aula-texto"><strong>Aula 13 - Exercícios - Orientação a Objetos (Básico)</strong></span>
+          <span class="assistir">Assistir</span>
+        </a>
+        <a class="aula aula-link" href="https://www.youtube.com/watch?v=fZG58M6yi-s" target="_blank" rel="noopener noreferrer">
+          <span class="numero" aria-hidden="true">14</span>
+          <span class="aula-texto"><strong>Aula 14 - Exercícios - Orientação a Objetos - Herança</strong></span>
+          <span class="assistir">Assistir</span>
+        </a>
+        <a class="aula aula-link" href="https://www.youtube.com/watch?v=9qH2fJDdeuY" target="_blank" rel="noopener noreferrer">
+          <span class="numero" aria-hidden="true">15</span>
+          <span class="aula-texto"><strong>Aula 15 - Leitura e Escrita de arquivos</strong></span>
+          <span class="assistir">Assistir</span>
+        </a>
+        <a class="aula aula-link" href="https://www.youtube.com/watch?v=XYwlZGu6nvQ" target="_blank" rel="noopener noreferrer">
+          <span class="numero" aria-hidden="true">16</span>
+          <span class="aula-texto"><strong>Aula 16 - Banco de Dados - CRUD</strong></span>
+          <span class="assistir">Assistir</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Materiais do curso de exploração de dados com Pandas. <a href="../">Voltar à página inicial</a>.</p>
+  </footer>
+</body>
+</html>
