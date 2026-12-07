@@ -6,73 +6,122 @@
   <meta name="description" content="Vídeos e apostilas do curso de Python e Pandas para exploração de dados.">
   <title>Python e Pandas — Exploração de dados</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600&display=swap');
     :root {
-      --azul-marinho:#07164D; --azul:#005EA8; --ciano:#18A9D5; --turquesa:#19B7C8;
-      --cinza-claro:#F4F6F8; --grafite:#222; --cinza-medio:#525A66; --borda:#E2E8F0;
-      --azul-suave:#EEF3F8; --ciano-suave:#E7F6FA; --ciano-texto:#0E6C8A;
-      --fonte-titulo:"Montserrat","Roboto",Arial,Helvetica,sans-serif;
-      --fonte-corpo:"Roboto",Arial,Helvetica,sans-serif;
-      --sombra:0 1px 2px rgba(7,22,77,.05),0 8px 24px rgba(7,22,77,.07);
+      --color-brand-blue:#5B84B1;
+      --color-brand-gold:#D6C68B;
+      --color-brand-green:#9CB994;
+      --color-brand-gray:#5A5B5D;
+      --color-brand-text:#333333;
+      --color-border:#E3E6E8;
+      --fonte-titulo:"Montserrat",Arial,Helvetica,sans-serif;
+      --fonte-corpo:"Open Sans",Arial,Helvetica,sans-serif;
+      --fonte-rotulo:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     }
-    * { box-sizing:border-box; }
+    * { box-sizing:border-box; border-radius:0 !important; }
     html { scroll-behavior:smooth; }
-    body { margin:0; background:var(--cinza-claro); color:var(--grafite); font-family:var(--fonte-corpo); line-height:1.58; }
-    a { color:var(--azul); }
-    a:focus-visible { outline:3px solid #0B69C7; outline-offset:3px; }
-    .topo { background:var(--azul-marinho); color:#fff; border-bottom:5px solid var(--turquesa); }
-    .topo-inner, main, footer { width:min(64rem,100%); margin:0 auto; padding-left:1rem; padding-right:1rem; }
-    .topo-inner { padding-top:3.2rem; padding-bottom:2.6rem; }
-    .eyebrow { margin:0; font:800 .72rem var(--fonte-titulo); letter-spacing:.09em; text-transform:uppercase; color:var(--turquesa); }
-    h1 { margin:.45rem 0 1rem; font:800 clamp(2.1rem,5vw,3.4rem)/1.08 var(--fonte-titulo); }
-    .intro { max-width:46rem; margin:0; font-size:1.08rem; color:#E7F6FA; }
-    .resumo { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.6rem; }
-    .resumo span { padding:.45rem .75rem; border:1px solid rgba(255,255,255,.35); border-radius:999px; background:rgba(255,255,255,.08); font-weight:700; }
-    nav { display:flex; flex-wrap:wrap; gap:.7rem; margin:1.4rem 0 0; }
-    nav a { padding:.55rem .85rem; border-radius:999px; background:#fff; color:var(--azul-marinho); font-weight:700; text-decoration:none; }
-    main { padding-top:2.2rem; padding-bottom:1rem; }
-    section { margin:0 0 2.6rem; scroll-margin-top:1rem; }
-    .secao-cabecalho { margin-bottom:1rem; }
-    .secao-cabecalho .eyebrow { color:var(--azul); }
-    h2 { margin:.3rem 0 .45rem; color:var(--azul-marinho); font:800 clamp(1.45rem,3vw,2rem)/1.2 var(--fonte-titulo); }
-    .secao-cabecalho p { max-width:46rem; margin:0; color:var(--cinza-medio); }
+    body { margin:0; background:#FFFFFF; color:var(--color-brand-text); font-family:var(--fonte-corpo); font-size:1rem; line-height:1.65; }
+    a { color:var(--color-brand-blue); }
+    a:focus-visible { outline:3px solid var(--color-brand-blue); outline-offset:3px; }
+    @keyframes slideInBottom {
+      from { opacity:0; transform:translateY(30px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+    @keyframes hero-float {
+      0%,100% { transform:translateY(0); }
+      50% { transform:translateY(-10px); }
+    }
+    .topo { overflow:hidden; border-bottom:1px solid var(--color-border); background:#FFFFFF; }
+    .topo-inner, main, footer { width:min(72rem,100%); margin:0 auto; padding-left:1.5rem; padding-right:1.5rem; }
+    .topo-inner { display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:3rem; padding-top:5rem; padding-bottom:4rem; }
+    .eyebrow { margin:0; color:var(--color-brand-blue); font:600 .7rem var(--fonte-rotulo); letter-spacing:.28em; text-transform:uppercase; }
+    h1 { margin:.8rem 0 1.2rem; color:var(--color-brand-text); font:800 3.75rem/1.04 var(--fonte-titulo); letter-spacing:-.02em; animation:slideInBottom .5s cubic-bezier(.33,1,.68,1) forwards; }
+    .intro { max-width:38rem; margin:0; color:var(--color-brand-gray); font-size:1.05rem; line-height:1.7; }
+    .resumo { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.7rem; }
+    .resumo span { padding:.5rem .75rem; border:1px solid var(--color-border); border-top:3px solid var(--color-brand-blue); color:var(--color-brand-text); font-size:.9rem; font-weight:600; }
+    .resumo span:nth-child(2) { border-top-color:var(--color-brand-gold); }
+    .resumo span:nth-child(3) { border-top-color:var(--color-brand-green); }
+    nav { display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1.4rem; }
+    nav a, .botao { display:inline-block; padding:12px 16px; border:1px solid var(--color-brand-blue); color:var(--color-brand-blue); font-size:.925rem; font-weight:600; line-height:1.2; text-decoration:none; transition:all 150ms cubic-bezier(.4,0,.2,1); }
+    nav a:first-child, .botao.principal { background:var(--color-brand-blue); color:#FFFFFF; }
+    nav a:first-child:hover, .botao.principal:hover { opacity:.9; }
+    nav a:last-child:hover, .botao:hover { background:rgba(91,132,177,.08); color:var(--color-brand-blue); }
+    .hero-visual { position:relative; min-height:21rem; }
+    .mosaico { position:absolute; top:0; right:0; display:grid; grid-template-columns:repeat(8,2rem); gap:.45rem; opacity:.92; -webkit-mask-image:linear-gradient(135deg,#000 0%,rgba(0,0,0,.72) 48%,transparent 82%); mask-image:linear-gradient(135deg,#000 0%,rgba(0,0,0,.72) 48%,transparent 82%); }
+    .mosaico span { width:2rem; height:2rem; background:var(--color-brand-blue); }
+    .mosaico span:nth-child(3n+2) { background:var(--color-brand-gold); }
+    .mosaico span:nth-child(4n+3) { background:var(--color-brand-green); }
+    .mosaico span:nth-child(5n+4) { background:#DCE6EF; }
+    .hero-painel { position:absolute; left:0; bottom:1rem; width:min(19rem,88%); padding:1.4rem; border:1px solid var(--color-border); border-left:6px solid var(--color-brand-gold); background:#FFFFFF; box-shadow:0 18px 45px rgba(51,51,51,.10); animation:hero-float 6s ease-in-out infinite; }
+    .hero-painel code { display:block; margin-bottom:.7rem; color:var(--color-brand-blue); font:600 .9rem var(--fonte-rotulo); }
+    .hero-painel strong { display:block; color:var(--color-brand-text); font:800 1.65rem/1.15 var(--fonte-titulo); }
+    .hero-painel span { display:block; margin-top:.55rem; color:var(--color-brand-gray); }
+    main { padding-top:3.5rem; padding-bottom:1rem; }
+    section { margin:0 0 3.5rem; scroll-margin-top:1rem; }
+    .secao-cabecalho { margin-bottom:1.25rem; padding-bottom:1rem; border-bottom:3px solid var(--color-brand-gold); }
+    #python .secao-cabecalho { border-bottom-color:var(--color-brand-green); }
+    h2 { margin:.55rem 0 .5rem; color:var(--color-brand-text); font:700 2rem/1.2 var(--fonte-titulo); }
+    .secao-cabecalho p { max-width:46rem; margin:0; color:var(--color-brand-gray); }
     .lista { display:grid; gap:.8rem; }
-    .aula { display:grid; grid-template-columns:3.2rem 1fr auto; align-items:center; gap:1rem; padding:1rem 1.1rem; border:1px solid var(--borda); border-left:4px solid var(--azul); border-radius:12px; background:#fff; box-shadow:0 1px 2px rgba(7,22,77,.04); }
-    .numero { display:grid; place-items:center; width:3rem; height:3rem; border-radius:50%; background:var(--azul-suave); color:var(--azul-marinho); font:800 1rem var(--fonte-titulo); }
-    .aula h3, .aula strong { margin:0; color:var(--azul-marinho); font:700 1.02rem/1.35 var(--fonte-titulo); }
-    .aula p { margin:.2rem 0 0; color:var(--cinza-medio); font-size:.92rem; }
+    .aula { display:grid; grid-template-columns:3.2rem 1fr auto; align-items:center; gap:1rem; padding:1.05rem 1.15rem; border:1px solid var(--color-border); border-left:5px solid var(--color-brand-blue); background:#FFFFFF; transition:all 150ms cubic-bezier(.4,0,.2,1); }
+    .aula:nth-child(3n+2) { border-left-color:var(--color-brand-gold); }
+    .aula:nth-child(3n) { border-left-color:var(--color-brand-green); }
+    .aula:hover { border-color:#CBD6DF; box-shadow:0 10px 28px rgba(51,51,51,.08); }
+    .numero { display:grid; place-items:center; width:3rem; height:3rem; background:rgba(91,132,177,.12); color:var(--color-brand-blue); font:800 1rem var(--fonte-titulo); }
+    .aula:nth-child(3n+2) .numero { background:rgba(214,198,139,.22); color:#7A6A35; }
+    .aula:nth-child(3n) .numero { background:rgba(156,185,148,.22); color:#55704E; }
+    .aula h3, .aula strong { margin:0; color:var(--color-brand-text); font:700 1.02rem/1.35 var(--fonte-titulo); }
+    .aula p { margin:.2rem 0 0; color:var(--color-brand-gray); font-size:.92rem; }
     .acoes { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.55rem; }
-    .botao { padding:.55rem .8rem; border:1px solid var(--azul); border-radius:999px; color:var(--azul); font-weight:700; text-decoration:none; white-space:nowrap; }
-    .botao.principal { background:var(--azul); color:#fff; }
-    .botao:hover { border-color:var(--ciano-texto); color:var(--ciano-texto); }
-    .botao.principal:hover { background:var(--azul-marinho); color:#fff; }
+    .botao { white-space:nowrap; }
     .aula-link { color:inherit; text-decoration:none; }
-    .aula-link:hover { border-color:var(--ciano); box-shadow:var(--sombra); }
-    .assistir { color:var(--azul); font-weight:700; white-space:nowrap; }
-    footer { padding-top:0; padding-bottom:2.6rem; color:var(--cinza-medio); font-size:.92rem; }
-    @media (max-width:720px) {
+    .assistir { color:var(--color-brand-blue); font-weight:600; white-space:nowrap; }
+    footer { padding-top:1.5rem; padding-bottom:2.8rem; border-top:1px solid var(--color-border); color:var(--color-brand-gray); font-size:.92rem; }
+    @media (max-width:1023px) {
+      .topo-inner { grid-template-columns:1fr; }
+      .hero-visual { min-height:17rem; }
+    }
+    @media (max-width:639px) {
+      .topo-inner { gap:2rem; padding-top:4rem; padding-bottom:3rem; }
+      h1 { font-size:2.5rem; }
+      .hero-visual { display:none; }
       .aula { grid-template-columns:2.7rem 1fr; }
       .numero { width:2.55rem; height:2.55rem; }
       .acoes { grid-column:2; justify-content:flex-start; }
       .assistir { grid-column:2; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      h1, .hero-painel { animation:none; }
+      nav a, .botao, .aula { transition:none; }
     }
   </style>
 </head>
 <body>
   <header class="topo">
     <div class="topo-inner">
-      <p class="eyebrow">Curso · Exploração de dados</p>
-      <h1>Python e Pandas</h1>
-      <p class="intro">Vídeos e apostilas reunidos em um só lugar: primeiro, a introdução à biblioteca Pandas; depois, as aulas extras de introdução a Python.</p>
-      <div class="resumo" aria-label="Resumo do curso">
-        <span>10 aulas de Pandas</span>
-        <span>10 apostilas em PDF</span>
-        <span>16 aulas extras de Python</span>
+      <div>
+        <p class="eyebrow">Curso · Exploração de dados</p>
+        <h1>Python e Pandas</h1>
+        <p class="intro">Vídeos e apostilas reunidos em um só lugar: primeiro, a introdução à biblioteca Pandas; depois, as aulas extras de introdução a Python.</p>
+        <div class="resumo" aria-label="Resumo do curso">
+          <span>10 aulas de Pandas</span>
+          <span>10 apostilas em PDF</span>
+          <span>16 aulas extras de Python</span>
+        </div>
+        <nav aria-label="Seções do curso">
+          <a href="#pandas">Introdução à Biblioteca Pandas</a>
+          <a href="#python">Extra — Introdução a Python</a>
+        </nav>
       </div>
-      <nav aria-label="Seções do curso">
-        <a href="#pandas">Introdução à Biblioteca Pandas</a>
-        <a href="#python">Extra — Introdução a Python</a>
-      </nav>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="mosaico"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="hero-painel">
+          <code>import pandas as pd</code>
+          <strong>Dados, tabelas e análise</strong>
+          <span>Uma trilha direta para explorar dados com Python.</span>
+        </div>
+      </div>
     </div>
   </header>
 
