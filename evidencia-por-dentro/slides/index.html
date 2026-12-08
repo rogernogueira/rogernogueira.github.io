@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidencia por Dentro · Slides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@500..800&family=Inter:wght@400;600&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0B1730;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;box-sizing:border-box;width:1920px;height:1080px;overflow:hidden}
+#stage>section:not(.on){display:none}
+section aside{display:none}
+ul{list-style:disc}
+section {
+  padding: 128px;
+  background: #F5F7FB;
+  color: #3B4A63;
+  font-family: 'Inter', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+section.dark { background: #13294B; color: #C9D6EA; }
+section.alt { background: #E6EDF7; }
+section.accent { background: #3E68A8; color: #EEF3FA; }
+
+.kicker {
+  font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+  color: #3E68A8; margin: 0 0 20px;
+}
+.dark .kicker { color: #F2C14E; }
+.accent .kicker { color: #F2C14E; }
+
+h1 {
+  font-family: 'Raleway', Georgia, sans-serif; font-weight: 800; font-size: 120px;
+  line-height: 1.05; color: #13294B; margin: 0;
+}
+.dark h1, .accent h1 { color: #F5F7FB; }
+h2 {
+  font-family: 'Raleway', Georgia, sans-serif; font-weight: 800; font-size: 64px;
+  line-height: 1.1; color: #13294B; margin: 0 0 40px;
+}
+.dark h2, .accent h2 { color: #F5F7FB; }
+h3 {
+  font-family: 'Raleway', Georgia, sans-serif; font-weight: 700; font-size: 40px;
+  line-height: 1.15; color: #13294B; margin: 0 0 12px;
+}
+p { font-size: 28px; line-height: 1.45; margin: 0; }
+.lead { font-size: 40px; line-height: 1.3; }
+.small { font-size: 24px; }
+
+/* texto + captura de tela */
+.shot { display: flex; flex-direction: row; gap: 64px; align-items: center; flex: 1; }
+.shot .txt { width: 560px; display: flex; flex-direction: column; }
+.shot .txt h2 { font-size: 56px; }
+.shot ul { margin: 0; padding-left: 32px; }
+.shot li { font-size: 28px; line-height: 1.4; margin: 0 0 16px; }
+.shot img {
+  width: 1040px; height: 585px; object-fit: contain; background: #FBFCFE;
+  border-radius: 16px; box-shadow: 0 24px 60px rgba(19, 41, 75, 0.18);
+  animation: rise 0.7s ease-out 0.2s both;
+}
+.shot .txt { animation: fade 0.6s ease-out both; }
+
+/* cartões */
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px; }
+.card {
+  background: #FBFCFE; border-radius: 16px; padding: 36px 40px;
+  border-top: 8px solid #3E68A8; animation: rise 0.6s ease-out both;
+}
+.card .txtc { font-size: 26px; line-height: 1.4; color: #3B4A63; }
+.card .tag {
+  font-size: 24px; font-weight: 600; color: #13294B; background: #F2C14E;
+  border-radius: 8px; padding: 4px 14px; margin: 0 0 16px;
+}
+.card .big {
+  font-family: 'Raleway', Georgia, sans-serif; font-weight: 800; font-size: 96px;
+  line-height: 1; color: #3E68A8; margin: 0 0 12px;
+}
+.grid3 .card:nth-child(2) { animation-delay: 0.1s; }
+.grid3 .card:nth-child(3) { animation-delay: 0.2s; }
+.grid3 .card:nth-child(4) { animation-delay: 0.3s; }
+.grid3 .card:nth-child(5) { animation-delay: 0.4s; }
+.grid3 .card:nth-child(6) { animation-delay: 0.5s; }
+.grid2 .card:nth-child(2) { animation-delay: 0.15s; }
+
+/* capa */
+.cover-wrap { display: flex; flex-direction: row; gap: 72px; align-items: center; flex: 1; }
+.cover-wrap .ctxt { width: 820px; display: flex; flex-direction: column; animation: fade 0.8s ease-out both; }
+.cover-wrap .sub { font-size: 40px; line-height: 1.3; color: #C9D6EA; margin: 32px 0 48px; }
+.cover-wrap .meta { font-size: 24px; color: #F2C14E; font-weight: 600; letter-spacing: 1px; }
+.cover-wrap img {
+  width: 780px; height: 439px; object-fit: cover; border-radius: 16px;
+  animation: rise 0.8s ease-out 0.25s both;
+}
+
+.url {
+  font-family: 'Raleway', Georgia, sans-serif; font-weight: 800; font-size: 72px;
+  color: #F5F7FB; background: #13294B; border-radius: 16px; padding: 24px 48px; margin: 0 0 40px;
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+.card .tag{display:inline-block}
+.hud{position:fixed;bottom:14px;right:18px;background:#0B1730cc;padding:6px 8px;border-radius:12px;display:flex;gap:8px;align-items:center;font:600 14px Inter,Arial,sans-serif;color:#C9D6EA;opacity:.35;transition:opacity .2s}
+.hud:hover,.hud:focus-within{opacity:1}
+.hud button{font:inherit;background:#13294B;color:#F5F7FB;border:1px solid #3E68A8;border-radius:8px;padding:6px 12px;cursor:pointer}
+.notes{position:fixed;left:0;right:0;bottom:0;max-height:30vh;overflow:auto;background:#13294Bee;color:#F5F7FB;font:18px/1.5 Inter,Arial,sans-serif;padding:16px 24px;display:none}
+body.shownotes .notes{display:block}
+@media print{html,body{overflow:visible;background:none}#stage{position:static;transform:none!important;width:auto;height:auto}#stage>section{position:relative;display:flex!important;page-break-after:always}.hud,.notes{display:none!important}@page{size:1920px 1080px;margin:0}}
+</style>
+</head>
+<body>
+<main id="stage" aria-live="polite">
+<section id="cover" class="dark" data-transition="fade">
+<div class="cover-wrap">
+<div class="ctxt">
+<p class="kicker">3º Fórum Nacional de Avaliação</p>
+<h1>Evidencia por dentro</h1>
+<p class="sub">Repositório de Evidências de Políticas Públicas: aberto, acessível e inteligente.</p>
+<p class="meta">MPO · Ibict · Brasília, 08 de dezembro de 2026</p>
+</div>
+<img src="img/00.webp" alt="Tela de abertura do 3º Fórum Nacional de Avaliação: Produzindo evidências para promover responsabilidade e equidade fiscal">
+</div>
+<aside>3º Fórum Nacional de Avaliação: produzindo evidências para promover responsabilidade e equidade fiscal. O Ministério do Planejamento e Orçamento e o Ibict apresentam o Repositório de Evidências de Políticas Públicas, o Evidencia.</aside>
+</section>
+
+<section id="premissas">
+<p class="kicker">Premissas</p>
+<h2>Aberto, acessível e inteligente</h2>
+<div class="grid3">
+<div class="card"><h3>Transparência</h3><p class="txtc">Acervo aberto, com metadados e fontes rastreáveis.</p></div>
+<div class="card"><h3>Inteligência Artificial</h3><p class="txtc">Busca semântica e Resumo de IA que citam as fontes.</p></div>
+<div class="card"><h3>Interoperável</h3><p class="txtc">DSpace 10, API REST e metadados em padrão aberto.</p></div>
+<div class="card"><h3>Padrão Digital de Governo</h3><p class="txtc">Tipografia, cores e componentes oficiais do DS gov.br.</p></div>
+<div class="card"><h3>Responsividade</h3><p class="txtc">Funciona no computador, no tablet e no celular.</p></div>
+<div class="card"><h3>Acessibilidade</h3><p class="txtc">VLibras, leitores de tela e guia de uso acessível.</p></div>
+</div>
+<aside>Seis premissas orientam o Evidencia: transparência, uso de inteligência artificial, interoperabilidade, padrão digital de governo, responsividade e acessibilidade.</aside>
+</section>
+
+<section id="acesso" class="alt">
+<div class="shot">
+<div class="txt">
+<p class="kicker">Acesso</p>
+<h2>Basta um navegador</h2>
+<p>O Evidencia é aberto e público. Digite o endereço e clique em “Acessar”:</p>
+<p class="lead" style="color:#3E68A8;font-weight:600;margin-top:24px">evidencia.planejamento.gov.br</p>
+</div>
+<img src="img/03.webp" alt="Tela de acesso com o campo de endereço e o convite “Vamos conhecê-lo!”">
+</div>
+<aside>O Evidencia é aberto e público: basta um navegador. Digitamos o endereço evidencia.planejamento.gov.br e clicamos em Acessar.</aside>
+</section>
+
+<section id="home">
+<div class="shot">
+<div class="txt">
+<p class="kicker">Página inicial</p>
+<h2>Tudo pronto para explorar</h2>
+<ul>
+<li>Barra de busca com dois modos: Pesquisa Exata e Pesquisa com IA</li>
+<li>8 facetas para refinar os resultados</li>
+<li>Tema claro ou escuro, idioma e “Como usar”</li>
+<li>VLibras sempre disponível na lateral</li>
+</ul>
+</div>
+<img src="img/04.webp" alt="Página inicial do Evidencia com a barra de busca, os botões Pesquisa Exata e Pesquisa com IA e o painel de filtros">
+</div>
+<aside>Cabeçalho com menu superior: Comunidades e Coleções, Painel de Estatísticas, Dúvidas, Evidencia e Acessibilidade. Alternar tema, seletor de idioma e Entrar, para curadores e órgãos parceiros. “Como usar” abre o Guia de usuário em PDF. O estado inicial “Pronto para explorar?” convida a buscar ou filtrar. No rodapé, redes sociais, mapa do site e Acessibilidade.</aside>
+</section>
+
+<section id="facetas" class="alt">
+<div class="shot">
+<div class="txt">
+<p class="kicker">01 · Filtros por facetas</p>
+<h2>8 facetas feitas para avaliação</h2>
+<ul>
+<li>Instituição, ano, área temática, política pública, tipo de avaliação, tipo de documento, abrangência e ODS</li>
+<li>Contagens reais: marcar “Saúde” mostra 24 publicações</li>
+<li>Filtros ativos viram etiquetas removíveis</li>
+</ul>
+</div>
+<img src="img/05.webp" alt="Resultados filtrados pela área temática Saúde, com a etiqueta do filtro ativo e a faceta aberta">
+</div>
+<aside>8 facetas próprias para avaliação de políticas públicas. Área temática abre com busca interna e contagens: Assistência e Previdência Sociais (28), Saúde (24), Educação (18). ODS traz as 17 metas da Agenda 2030 e a 18ª, Igualdade Étnico-Racial, adotada pelo Brasil. “Limpar filtros” devolve o acervo completo.</aside>
+</section>
+
+<section id="busca">
+<div class="shot">
+<div class="txt">
+<p class="kicker">02 · Busca</p>
+<h2>Busca léxica e semântica com IA</h2>
+<ul>
+<li>Autocomplete sugere políticas públicas do acervo</li>
+<li>Acessível pelo teclado e anunciado pelo leitor de tela</li>
+<li>Exportação em DOCX, CSV ou PDF</li>
+</ul>
+</div>
+<img src="img/06.webp" alt="Resultados da pesquisa por Medicamentos no modo Pesquisa com IA">
+</div>
+<aside>“Ajuda sobre a pesquisa” abre o guia “Como utilizar a pesquisa”. Digitando “Medicamentos”, o autocomplete sugere as 2 políticas públicas do acervo sobre o tema. Setas para navegar, Enter para escolher e Esc para fechar. Os resultados podem ser exportados em DOCX (metadados completos), CSV (todos os campos) ou PDF (relatório para impressão).</aside>
+</section>
+
+<section id="busca-cmp" class="alt">
+<p class="kicker">02 · Busca: “Medicamentos”</p>
+<h2>Dois modos, duas perguntas diferentes</h2>
+<div class="grid2">
+<div class="card">
+<p class="tag">Pesquisa Exata</p>
+<p class="big">17</p>
+<p class="txtc">resultados. Palavras-chave com operadores AND, OR, NOT, aspas, parênteses, *, + e -. O índice Solr só devolve documentos que contêm o termo ou suas variações.</p>
+</div>
+<div class="card">
+<p class="tag">Pesquisa com IA</p>
+<p class="big">4</p>
+<p class="txtc">resultados, ordenados por proximidade de significado. Entende sinônimos: traz “Assistência Médica, Odontológica e Farmacêutica”, que nem cita “medicamentos” (similaridade 0,762).</p>
+</div>
+</div>
+<aside>Como funciona: consulta e documentos viram vetores de significado; a busca devolve os vizinhos mais próximos. O selo do cabeçalho indica o modo ativo.</aside>
+</section>
+
+<section id="card">
+<div class="shot">
+<div class="txt">
+<p class="kicker">03 · Card de resultado</p>
+<h2>Cada card resume o documento</h2>
+<ul>
+<li>Título com o termo destacado, tipo de documento, ano e autor institucional</li>
+<li>Capa gerada do PDF e ícones dos ODS</li>
+<li>Caixa de seleção para exportar ou sintetizar com IA</li>
+</ul>
+</div>
+<img src="img/07.webp" alt="Card de resultado da Política de Subsídios Tributários a Medicamentos com capa, ODS e campos do documento">
+</div>
+<aside>Campos do card: caixa de seleção; título com o termo pesquisado destacado; tipo de documento (Relatório de Recomendações ou de Avaliação); ano de publicação; autor institucional (CMAP); resumo com “Mostrar mais”; capa gerada do PDF; ícones dos ODS; fonte em PDF; “Acessar a página do documento” e “Resultados do documento”.</aside>
+</section>
+
+<section id="trechos" class="alt">
+<div class="shot">
+<div class="txt">
+<p class="kicker">04 · Trechos do documento</p>
+<h2>A IA encontra o trecho certo no PDF</h2>
+<ul>
+<li>7 ocorrências de “Medicamentos” dentro do documento</li>
+<li>Cada uma com trecho, seção e página de origem</li>
+<li>Um clique abre o PDF na página, com o trecho em destaque</li>
+</ul>
+</div>
+<img src="img/08.webp" alt="PDF aberto na página 3 com o trecho da ocorrência destacado">
+</div>
+<aside>“Resultados do documento” abre a busca semântica dentro do PDF. Três ocorrências por página, com navegação. Clicando em “Página 3”, o PDF abre direto na página com o trecho “No entanto, é possível concluir que há evidências…” em destaque.</aside>
+</section>
+
+<section id="chunks" class="dark">
+<p class="kicker">Nos bastidores</p>
+<h2>Cada página vira trechos pesquisáveis</h2>
+<div class="grid3">
+<div class="card"><p class="big">512</p><h3>tokens por trecho, no máximo</h3><p class="txtc">A página é lida em blocos; cabeçalho e rodapé são descartados.</p></div>
+<div class="card"><p class="big">1</p><h3>frase de sobreposição</h3><p class="txtc">Cada trecho repete a última frase do anterior para preservar o contexto.</p></div>
+<div class="card"><p class="big">7</p><h3>trechos em 6 páginas</h3><p class="txtc">É neles que a busca semântica encontra as ocorrências.</p></div>
+</div>
+<aside>Exemplo: o trecho #5 tem cerca de 267 tokens, o #6 cerca de 423 e o #7 cerca de 341 (3 parágrafos juntos). Todos guardados no índice de busca.</aside>
+</section>
+
+<section id="doc">
+<div class="shot">
+<div class="txt">
+<p class="kicker">05 · Página do documento</p>
+<h2>O documento, item por item</h2>
+<ul>
+<li>Resumo, palavras-chave e registro completo Dublin Core</li>
+<li>Referência pronta em ABNT, APA, ACM, MLA ou BibTeX</li>
+<li>Métricas de acessos, downloads e cópias da referência</li>
+</ul>
+</div>
+<img src="img/10.webp" alt="Página do documento com resumo, palavras-chave, capa e ficha do item">
+</div>
+<aside>Trilha de navegação Início › Comunidade › Coleção › Documento. Palavras-chave (dc.subject) também alimentam as Publicações Relacionadas. Ficha com ano, autores, instituição, link persistente (handle) e estatísticas. “Baixar Documento (PDF)” mostra o tamanho do arquivo: 501,5 KB.</aside>
+</section>
+
+<section id="rec" class="alt">
+<div class="shot">
+<div class="txt">
+<p class="kicker">06 · Sistema de recomendação</p>
+<h2>Publicações relacionadas pelo assunto</h2>
+<ul>
+<li>Parte das palavras-chave do documento, até 10</li>
+<li>Liga cada assunto por OR e traz até 12 publicações</li>
+<li>Conecta políticas de setores diferentes pelo mesmo instrumento</li>
+</ul>
+</div>
+<img src="img/11.webp" alt="Carrossel de Publicações Relacionadas no fim da página do documento">
+</div>
+<aside>Primeiro vem o relatório irmão da mesma política (Avaliação × Recomendações). Usinas Termoelétricas entra pelo assunto “PIS/Pasep e Cofins”; CEAF por “acesso a medicamentos”; Leasing de Aeronaves por “Subsídio tributário”; Imunobiológicos para HIV/AIDS por “medicamentos”.</aside>
+</section>
+
+<section id="ia">
+<div class="shot">
+<div class="txt">
+<p class="kicker">07 · Resumo de IA</p>
+<h2>Síntese de até 20 publicações, com fontes</h2>
+<ul>
+<li>Resumo de achados e Resumo de recomendações das próprias avaliações</li>
+<li>Cada afirmação cita a evidência: documento, página e trecho</li>
+<li>Aviso de uso de IA: consulte as fontes antes de decidir</li>
+</ul>
+</div>
+<img src="img/12.webp" alt="Síntese sobre medicamentos gerada por IA, restrita a 3 documentos selecionados">
+</div>
+<aside>O sistema recupera até 5 evidências por documento selecionado: com 3 documentos, 15 evidências, com tempo limite de 45 segundos. Não são conclusões nem sugestões da IA. Ferramentas: busca híbrida BGE-M3 no Qdrant, fusão RRF, filtro por papel e redação por LLM com citações. “Copiar” leva o texto para a área de transferência.</aside>
+</section>
+
+<section id="com">
+<div class="shot">
+<div class="txt">
+<p class="kicker">08 · Organização do acervo</p>
+<h2>Comunidades e Coleções</h2>
+<ul>
+<li>2 comunidades: MPO e Órgãos Públicos Parceiros</li>
+<li>6 coleções, cada uma com URI permanente</li>
+<li>Curadoria em três papéis: revisor, editor e editor final</li>
+</ul>
+</div>
+<img src="img/13.webp" alt="Lista de Comunidades com Ministério do Planejamento e Orçamento e Órgãos Públicos Parceiros">
+</div>
+<aside>Órgãos Públicos Parceiros tem 5 coleções: Avaliações de políticas públicas, Controle, Métodos e qualidade, Produção científica e Síntese de evidências. A coleção “Avaliações de políticas públicas” do MPO já abre filtrada: 169 resultados, com busca, filtros e Resumo de IA disponíveis.</aside>
+</section>
+
+<section id="stats" class="alt">
+<div class="shot">
+<div class="txt">
+<p class="kicker">09 · Painel de Estatísticas</p>
+<h2>Um painel que se recalcula a cada filtro</h2>
+<ul>
+<li>Filtrar por Saúde recalcula tudo: 24 avaliações</li>
+<li>Matriz tipo de documento × tipo de avaliação, evolução por ano e ODS</li>
+<li>Nuvem com os assuntos mais frequentes do acervo</li>
+</ul>
+</div>
+<img src="img/14.webp" alt="Painel de Estatísticas com a nuvem de palavras-chave e a distribuição pelos ODS">
+</div>
+<aside>Aba Indicadores do Acervo: total de avaliações (169) e de instituições. Campos de filtro: Instituição, Ano, Área temática, Política pública, Tipo de documento, Abrangência territorial e ODS. Detalhamento por política pública ou objeto avaliado. “Redefinir filtros” volta ao acervo completo.</aside>
+</section>
+
+<section id="stats-num" class="dark">
+<p class="kicker">09 · Total de Visualizações</p>
+<h2>O uso do repositório em números</h2>
+<div class="grid3">
+<div class="card"><p class="big">740</p><h3>visualizações no site</h3><p class="txtc">Além de 50 nos documentos e 14 downloads.</p></div>
+<div class="card"><p class="big">74%</p><h3>das visualizações de documentos vão para as 10 mais acessadas</h3><p class="txtc">Lidera «Dedução de despesas com Educação no IRPF», com 7.</p></div>
+<div class="card"><p class="big">42%</p><h3>das visualizações por área são de Educação</h3><p class="txtc">ODS 10, Redução das Desigualdades, é o mais visto: 41 acessos.</p></div>
+</div>
+<aside>Ranking das 10 avaliações mais acessadas, com alternância entre visualizações e downloads; as 10 somam 37 visualizações. Educação lidera com 21 visualizações; 8 categorias com acesso. O MPO concentra as 50 visualizações (100%). Também: curva acumulada por ano de publicação (2020 a 2026) e termos mais buscados.</aside>
+</section>
+
+<section id="a11y">
+<div class="shot">
+<div class="txt">
+<p class="kicker">10 · Acessibilidade</p>
+<h2>Feito para todas as pessoas</h2>
+<ul>
+<li>Navegação por teclado e rótulos para leitores de tela</li>
+<li>VLibras traduz o conteúdo para Libras</li>
+<li>Declaração de acessibilidade e canal para relatar barreiras</li>
+<li>Guia de Uso em PDF acessível, com 31 marcadores</li>
+</ul>
+</div>
+<img src="img/15.webp" alt="Página inicial com o avatar do VLibras aberto na lateral">
+</div>
+<aside>A primeira tecla Tab leva a “Pular para o conteúdo principal”. Menu, botões e campo de busca têm rótulos ARIA; logotipos têm texto alternativo. A Declaração de acessibilidade foi atualizada em 4 de dezembro de 2026. O Guia de Uso tem 41 páginas, títulos marcados como cabeçalhos e capturas de tela com texto alternativo detalhado.</aside>
+</section>
+
+<section id="resp" class="alt">
+<div class="shot">
+<div class="txt">
+<p class="kicker">11 · Responsividade</p>
+<h2>Um só Evidencia, qualquer tela</h2>
+<ul>
+<li>No celular, cards em uma coluna e botões fáceis de tocar</li>
+<li>Filtros numa gaveta e menu no ícone ☰</li>
+<li>No tablet, o layout se reorganiza ao girar a tela</li>
+</ul>
+</div>
+<img src="img/16.webp" alt="O Evidencia aberto num celular e num tablet, com resultados da pesquisa">
+</div>
+<aside>Celular, tablet ou computador: mesmo endereço, mesmo acervo e os mesmos recursos, sem aplicativo para instalar. Na vertical, o tablet recolhe os filtros no botão “Filtros” e os resultados ganham a largura toda; na horizontal, volta o layout completo.</aside>
+</section>
+
+<section id="obrigado" class="accent">
+<div class="cover-wrap">
+<div class="ctxt">
+<p class="kicker">Encerramento</p>
+<h1>Obrigado!</h1>
+<p class="sub" style="color:#EEF3FA">Acesse e conheça: evidencia.planejamento.gov.br</p>
+<p class="meta">Boas festas e um feliz 2027!</p>
+</div>
+<img src="img/17.webp" alt="Tela de encerramento com Obrigado! e os créditos do Ibict" style="object-fit:contain;background:#FBFCFE">
+</div>
+<aside>Obrigado! Brasília, 08 de dezembro de 2026. Ibict, Instituto Brasileiro de Informação em Ciência e Tecnologia: CGIC e CODIC.</aside>
+</section>
+
+</main>
+<div class="notes" id="notes"></div>
+<nav class="hud" aria-label="Navegação dos slides">
+<button id="bp" type="button" aria-label="Slide anterior">‹</button>
+<span id="cnt"></span>
+<button id="bn" type="button" aria-label="Próximo slide">›</button>
+<button id="bnt" type="button" title="Notas do apresentador (N)">Notas</button>
+<button id="bfs" type="button" title="Tela cheia (F)">Tela cheia</button>
+</nav>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');
+let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${k}) translate(-50%,-50%)`;}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));
+document.getElementById('cnt').textContent=(i+1)+' / '+S.length;const a=S[i].querySelector('aside');
+document.getElementById('notes').textContent=a?a.textContent:'';history.replaceState(null,'','#'+(i+1));}
+addEventListener('resize',fit);addEventListener('hashchange',()=>{const n=(parseInt(location.hash.slice(1))||1)-1;if(n!==i)show(n)});
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
+else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1);
+else if(e.key==='f'||e.key==='F')tfs();else if(e.key==='n'||e.key==='N')document.body.classList.toggle('shownotes');});
+st.addEventListener('click',e=>show(e.clientX<innerWidth/3?i-1:i+1));
+function tfs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()}
+document.getElementById('bp').onclick=()=>show(i-1);document.getElementById('bn').onclick=()=>show(i+1);
+document.getElementById('bfs').onclick=tfs;document.getElementById('bnt').onclick=()=>document.body.classList.toggle('shownotes');
+fit();show(i);
+</script>
+</body>
+</html>
