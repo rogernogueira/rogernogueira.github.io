@@ -104,6 +104,10 @@ p { font-size: 28px; line-height: 1.45; margin: 0; }
 @keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
+/* slide de imagem em tela cheia */
+section.full { padding: 0; background: #13294B; }
+section.full img { width: 1920px; height: 1080px; object-fit: cover; display: block; }
+
 .card .tag{display:inline-block}
 .hud{position:fixed;bottom:14px;right:18px;background:#0B1730cc;padding:6px 8px;border-radius:12px;display:flex;gap:8px;align-items:center;font:600 14px Inter,Arial,sans-serif;color:#C9D6EA;opacity:.35;transition:opacity .2s}
 .hud:hover,.hud:focus-within{opacity:1}
@@ -115,15 +119,19 @@ body.shownotes .notes{display:block}
 </head>
 <body>
 <main id="stage" aria-live="polite">
+<section id="forum" class="full" data-transition="fade">
+<img src="img/00.webp" alt="3º Fórum Nacional de Avaliação: Produzindo evidências para promover responsabilidade e equidade fiscal">
+<aside>3º Fórum Nacional de Avaliação: produzindo evidências para promover responsabilidade e equidade fiscal.</aside>
+</section>
+
 <section id="cover" class="dark" data-transition="fade">
 <div class="cover-wrap">
-<div class="ctxt">
+<div class="ctxt" style="width:1400px">
 <p class="kicker">3º Fórum Nacional de Avaliação</p>
 <h1>Evidencia por dentro</h1>
 <p class="sub">Repositório de Evidências de Políticas Públicas: aberto, acessível e inteligente.</p>
 <p class="meta">MPO · Ibict · Brasília, 08 de dezembro de 2026</p>
 </div>
-<img src="img/00.webp" alt="Tela de abertura do 3º Fórum Nacional de Avaliação: Produzindo evidências para promover responsabilidade e equidade fiscal">
 </div>
 <aside>3º Fórum Nacional de Avaliação: produzindo evidências para promover responsabilidade e equidade fiscal. O Ministério do Planejamento e Orçamento e o Ibict apresentam o Repositório de Evidências de Políticas Públicas, o Evidencia.</aside>
 </section>
